@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSteps – Take Small Steps, Make a Big Impact</title>
+  <meta name="description" content="EcoSteps helps you adopt sustainable habits with daily challenges, eco-tips, an eco calculator, and a friendly community." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header container">
+    <a class="brand" href="#home" aria-label="EcoSteps Home">
+      <span class="brand-icon" aria-hidden="true">🌿</span>
+      <span class="brand-text">EcoSteps</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">☰</button>
+      <ul id="nav-menu" class="nav-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#challenges">Daily Challenges</a></li>
+        <li><a href="#tips">Tips & Guides</a></li>
+        <li><a href="#calculator">Eco Calculator</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#marketplace">Marketplace</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero container">
+      <div class="hero-content">
+        <h1>Take Small Steps, Make a Big Impact.</h1>
+        <p>Join EcoSteps to turn everyday actions into a greener future. Track progress, learn practical eco-habits, and be inspired by a supportive community.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#challenges">Start Today's Challenge</a>
+          <a class="btn btn-outline" href="#calculator">Try Eco Calculator</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-badge">🍃 Zero-Waste Novice</div>
+        <div class="hero-badge">💧 Water Saver</div>
+        <div class="hero-badge">♻️ Recycler</div>
+      </div>
+    </section>
+
+    <!-- DAILY CHALLENGES -->
+    <section id="challenges" class="section container">
+      <header class="section-header">
+        <h2>Daily Eco‑Challenges</h2>
+        <p>Complete bite-sized actions each day. Earn badges as you build momentum.</p>
+      </header>
+
+      <div class="progress">
+        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+      </div>
+      <p class="progress-text"><span id="completedCount">0</span>/<span id="totalCount">0</span> completed • Streak: <span id="streak">0</span> days</p>
+
+      <ul id="challengeList" class="card-grid">
+        <!-- Populated by JS -->
+      </ul>
+
+      <div class="badge-row" id="badgeRow" aria-live="polite">
+        <!-- Badges populate here -->
+      </div>
+
+      <div class="section-actions">
+        <button id="resetProgress" class="btn btn-ghost">Reset Progress</button>
+      </div>
+    </section>
+
+    <!-- TIPS & GUIDES -->
+    <section id="tips" class="section container">
+      <header class="section-header">
+        <h2>Tips & Guides</h2>
+        <p>Simple, actionable advice organized by theme.</p>
+      </header>
+
+      <div class="chip-row" role="tablist" aria-label="Tip categories">
+        <button class="chip is-active" role="tab" aria-selected="true" data-category="all">All</button>
+        <button class="chip" role="tab" aria-selected="false" data-category="zero-waste">Zero Waste</button>
+        <button class="chip" role="tab" aria-selected="false" data-category="energy">Energy Saving</button>
+        <button class="chip" role="tab" aria-selected="false" data-category="transport">Transport</button>
+        <button class="chip" role="tab" aria-selected="false" data-category="shopping">Eco Shopping</button>
+      </div>
+
+      <ul id="tipsList" class="card-grid tips-grid">
+        <!-- Tips populated by JS -->
+      </ul>
+    </section>
+
+    <!-- ECO CALCULATOR -->
+    <section id="calculator" class="section container">
+      <header class="section-header">
+        <h2>Eco Calculator</h2>
+        <p>Answer a few quick questions for personalized sustainability advice.</p>
+      </header>
+
+      <form id="ecoForm" class="form-grid" novalidate>
+        <div class="form-field">
+          <label for="household">Household size</label>
+          <input type="number" id="household" name="household" min="1" value="1" required />
+        </div>
+        <div class="form-field">
+          <label for="diet">Diet</label>
+          <select id="diet" name="diet">
+            <option value="high-meat">High meat</option>
+            <option value="moderate-meat">Moderate meat</option>
+            <option value="low-meat">Low meat</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="vegan">Vegan</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="commute">Commute</label>
+          <select id="commute" name="commute">
+            <option value="car">Mostly car</option>
+            <option value="mixed">Mixed</option>
+            <option value="public">Public transit</option>
+            <option value="bike-walk">Bike/Walk</option>
+            <option value="remote">Remote</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="electricity">Monthly electricity usage (kWh)</label>
+          <input type="number" id="electricity" name="electricity" min="0" value="200" />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Calculate</button>
+          <button type="reset" class="btn btn-ghost">Clear</button>
+        </div>
+      </form>
+
+      <div id="calcResult" class="calc-result" aria-live="polite"></div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section id="community" class="section container">
+      <header class="section-header">
+        <h2>Community</h2>
+        <p>Share eco‑hacks and success stories. Celebrate wins together!</p>
+      </header>
+
+      <form id="postForm" class="form-grid" novalidate>
+        <div class="form-field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required />
+        </div>
+        <div class="form-field full">
+          <label for="message">Your eco‑hack or story</label>
+          <textarea id="message" name="message" rows="3" placeholder="What worked for you?" required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Post</button>
+        </div>
+      </form>
+
+      <ul id="postsList" class="post-list">
+        <!-- Posts -->
+      </ul>
+    </section>
+
+    <!-- MARKETPLACE -->
+    <section id="marketplace" class="section container">
+      <header class="section-header">
+        <h2>Eco Marketplace</h2>
+        <p>Thoughtfully curated low‑impact items with DIY alternatives.</p>
+      </header>
+
+      <ul id="marketList" class="card-grid market-grid">
+        <!-- Items populated by JS -->
+      </ul>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section container">
+      <header class="section-header">
+        <h2>About EcoSteps</h2>
+        <p>Our mission is to make sustainability positive, simple, and fun.</p>
+      </header>
+
+      <div class="about-grid">
+        <div>
+          <h3>Our Mission</h3>
+          <p>EcoSteps empowers people to build planet‑friendly habits through small daily actions. We focus on encouragement, community, and practical guidance over guilt or perfection.</p>
+          <ul class="checklist">
+            <li>Nature‑inspired design and accessible content</li>
+            <li>Evidence‑based tips and transparent guidance</li>
+            <li>Community‑driven learning and support</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>Questions or ideas? We’d love to hear from you.</p>
+          <form id="contactForm" class="form-grid" novalidate>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-field full">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="contactMessage" rows="3" placeholder="How can we help?" required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-outline">Send</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>© <span id="year"></span> EcoSteps • Built with care for the planet 🌍</p>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
